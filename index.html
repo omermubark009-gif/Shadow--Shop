@@ -4,636 +4,90 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shadow Shop | شادو شوب لشحن الألعاب</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cairo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #080d18;
-      color: #f8fafc;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.10), transparent 32%),
-        radial-gradient(circle at 88% 15%, rgba(6, 182, 212, 0.12), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.08), transparent 40%);
-      background-attachment: fixed;
-    }
-
-    .glass {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .glass-strong {
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .momo-glow {
-      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.55), 0 10px 28px -10px rgba(250, 204, 21, 0.35);
-    }
-
-    .cyan-glow {
-      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.6), 0 10px 28px -10px rgba(6, 182, 212, 0.4);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #facc15 0%, #eab308 60%, #f59e0b 100%);
-      color: #090d16;
-      box-shadow: 0 10px 25px -10px rgba(250, 204, 21, 0.55);
-      transition: all 0.22s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -10px rgba(250, 204, 21, 0.75);
-    }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #080d18; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    body { font-family: 'Cairo', sans-serif; background-color: #080d18; color: #f8fafc; }
+    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .btn-primary { background: linear-gradient(135deg, #facc15, #eab308, #f59e0b); color: #090d16; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-yellow-400 selection:text-slate-950">
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
-
-  <!-- Top Announcement Banner -->
-  <div id="announcement-bar" class="bg-gradient-to-l from-yellow-500 via-amber-400 to-cyan-500 text-slate-950 text-xs sm:text-sm font-extrabold py-2.5 px-4 text-center shadow-lg z-40">
-    <span id="announcement-text"></span>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 1. CUSTOMER STOREFRONT                                    -->
-  <!-- ========================================================= -->
-  <div id="customer-view" class="flex-1 flex flex-col">
+<body class="min-h-screen flex flex-col p-4 sm:p-8">
+  <div class="max-w-4xl mx-auto w-full space-y-6">
     <!-- Header -->
-    <header class="sticky top-0 z-30 glass border-b border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-amber-500 to-cyan-500 p-[2px] shadow-lg shadow-yellow-500/20">
-            <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
-              <i class="fa-solid fa-bolt text-yellow-400 text-lg"></i>
-            </div>
-          </div>
-          <div>
-            <h1 id="header-shop-name" class="text-lg sm:text-xl font-black tracking-wide text-white">
-              Shadow <span class="text-yellow-400">Shop</span>
-            </h1>
-            <p id="header-shop-subtitle" class="text-[11px] sm:text-xs text-slate-400 font-semibold">شادو شوب — شحن سريع ومضمون</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 sm:gap-3">
-          <span id="store-status-badge" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1.5 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            متاح للشحن الآن
-          </span>
-          <a id="header-whatsapp-btn" href="#" target="_blank" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition shadow-lg">
-            <i class="fa-brands fa-whatsapp text-base"></i>
-            <span class="hidden sm:inline">تواصل واتساب</span>
-          </a>
-        </div>
+    <div class="glass rounded-3xl p-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-black text-white">Shadow <span class="text-yellow-400">Shop</span></h1>
+        <p class="text-xs text-slate-400">شحن فوري ومضمون عبر MTN MoMo</p>
       </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
-      <!-- Maintenance Notice (when store is closed by admin) -->
-      <div id="store-closed-banner" class="hidden rounded-2xl p-4 bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm font-bold flex items-center gap-3">
-        <i class="fa-solid fa-triangle-exclamation text-rose-400 text-xl"></i>
-        <span>المتجر متوقف مؤقتاً عن استقبال الطلبات الجديدة. يمكنك مراجعة الإدارة لإعادة فتحه.</span>
-      </div>
-
-      <!-- Hero Banner -->
-      <section class="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-        <div class="absolute -left-16 -top-16 w-48 h-48 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <span class="inline-flex items-center gap-2 text-xs font-extrabold text-yellow-300 bg-yellow-400/10 border border-yellow-400/30 px-3 py-1 rounded-full">
-              <i class="fa-solid fa-shield-halved"></i>
-              شحن مضمون بالـ Player ID فقط — MTN MoMo حصرياً
-            </span>
-            <h2 id="hero-title" class="text-2xl sm:text-4xl font-black leading-tight text-white">
-              اشحن ألعابك بسهولة عبر <span class="text-yellow-400">MTN MoMo</span>
-            </h2>
-            <p id="hero-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              اختر اللعبة والباقة المناسبة، أدخل معرّف اللاعب (Player ID)، ثم حوّل عبر كود <strong class="text-yellow-400">MTN MoMo</strong> وأكّد طلبك ليصل مباشرة إلى الإدارة للتنفيذ الفوري.
-            </p>
-          </div>
-          <div class="grid grid-cols-2 gap-3 w-full md:w-auto">
-            <div class="glass rounded-2xl p-3.5 text-center min-w-[115px]">
-              <i class="fa-solid fa-gauge-high text-cyan-400 text-xl mb-1"></i>
-              <p class="text-[11px] text-slate-400">مدة التنفيذ</p>
-              <p id="hero-delivery-time" class="text-sm font-black text-white">1 - 5 دقائق</p>
-            </div>
-            <div class="glass rounded-2xl p-3.5 text-center min-w-[115px]">
-              <i class="fa-solid fa-coins text-yellow-400 text-xl mb-1"></i>
-              <p class="text-[11px] text-slate-400">العملة</p>
-              <p id="hero-currency" class="text-sm font-black text-white">RWF</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Step 1: Game Selector Tabs -->
-      <section class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm font-black">1</span>
-            اختر اللعبة
-          </h3>
-          <span id="games-count-hint" class="text-xs text-slate-400"></span>
-        </div>
-        <div id="game-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-      </section>
-
-      <!-- Step 2: Interactive Packages -->
-      <section class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-yellow-400/20 text-yellow-400 flex items-center justify-center text-sm font-black">2</span>
-            اختر الباقة
-          </h3>
-          <span id="selected-game-label" class="text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1 rounded-full">
-            -
-          </span>
-        </div>
-        <div id="packages-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-      </section>
-
-      <!-- Step 3: Player Info, MTN MoMo Payment & Summary -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Input Form -->
-        <div class="lg:col-span-7 glass rounded-3xl p-5 sm:p-7 space-y-6">
-          <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm font-black">3</span>
-            بيانات اللاعب والدفع (MTN MoMo فقط)
-          </h3>
-
-          <!-- Player ID -->
-          <div class="space-y-2">
-            <label for="player-id-input" class="block text-sm font-bold text-slate-200">
-              معرّف اللاعب (Player ID) <span class="text-rose-400">*</span>
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-gamepad absolute right-4 top-1/2 -translate-y-1/2 text-cyan-400"></i>
-              <input
-                id="player-id-input"
-                type="text"
-                placeholder="مثال: 5123456789"
-                class="w-full bg-slate-950/80 border border-white/10 focus:border-cyan-400 rounded-2xl py-3.5 pr-11 pl-4 text-white placeholder-slate-500 outline-none transition font-bold font-mono tracking-wider"
-              />
-            </div>
-            <p class="text-xs text-slate-400">تأكد من رقم الـ ID جيداً قبل إرسال الطلب.</p>
-          </div>
-
-          <!-- Optional Customer Phone / WhatsApp -->
-          <div class="space-y-2">
-            <label for="customer-phone-input" class="block text-sm font-bold text-slate-200">
-              رقم الهاتف / واتساب <span class="text-slate-400 text-xs font-normal">(اختياري للتواصل معك)</span>
-            </label>
-            <div class="relative">
-              <i class="fa-brands fa-whatsapp absolute right-4 top-1/2 -translate-y-1/2 text-emerald-400"></i>
-              <input
-                id="customer-phone-input"
-                type="tel"
-                placeholder="مثال: 078XXXXXXX"
-                class="w-full bg-slate-950/80 border border-white/10 focus:border-cyan-400 rounded-2xl py-3.5 pr-11 pl-4 text-white placeholder-slate-500 outline-none transition font-mono"
-              />
-            </div>
-          </div>
-
-          <!-- Optional MoMo Transaction Ref -->
-          <div class="space-y-2">
-            <label for="momo-ref-input" class="block text-sm font-bold text-slate-200">
-              رقم مرجع التحويل / آخر أرقام MoMo <span class="text-slate-400 text-xs font-normal">(اختياري لتسريع التأكيد)</span>
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-hashtag absolute right-4 top-1/2 -translate-y-1/2 text-yellow-400"></i>
-              <input
-                id="momo-ref-input"
-                type="text"
-                placeholder="مثال: TID-984321 أو 0788..."
-                class="w-full bg-slate-950/80 border border-white/10 focus:border-yellow-400 rounded-2xl py-3.5 pr-11 pl-4 text-white placeholder-slate-500 outline-none transition font-mono"
-              />
-            </div>
-          </div>
-
-          <!-- MTN MoMo Payment Instruction Box -->
-          <div class="rounded-2xl p-5 bg-yellow-400/5 border border-yellow-400/35 momo-glow space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="bg-yellow-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full">MTN MoMo</span>
-                <span class="text-sm font-extrabold text-white">تعليمات الدفع</span>
-              </div>
-              <span class="text-[11px] text-yellow-300 font-bold">دفع مباشر</span>
-            </div>
-
-            <p id="momo-instructions-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              قم بتحويل مبلغ الباقة المطلوبة إلى كود أو رقم <strong class="text-yellow-400">MTN MoMo</strong> التالي، ثم اضغط زر تأكيد الطلب لإرساله مباشرة إلى الإدارة:
-            </p>
-
-            <div class="bg-slate-950/90 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="text-[11px] text-slate-400">كود / رقم التحويل</p>
-                <p id="display-momo-code" class="text-base sm:text-lg font-black text-yellow-400 font-mono break-all mt-0.5" dir="ltr"></p>
-                <p id="display-momo-name" class="text-xs text-slate-300 mt-0.5"></p>
-              </div>
-              <button
-                type="button"
-                onclick="copyMoMoCode()"
-                class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0 flex items-center gap-1.5"
-              >
-                <i class="fa-regular fa-copy"></i>
-                نسخ الكود
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Order Summary Card -->
-        <div class="lg:col-span-5 glass-strong rounded-3xl p-5 sm:p-7 space-y-5 lg:sticky lg:top-24">
-          <div class="flex items-center justify-between border-b border-white/10 pb-4">
-            <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
-              <i class="fa-solid fa-receipt text-cyan-400"></i>
-              ملخص الطلب
-            </h3>
-            <span class="text-[11px] font-bold text-yellow-400 bg-yellow-400/10 px-2.5 py-1 rounded-lg">MTN MoMo</span>
-          </div>
-
-          <div class="space-y-3 text-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">اللعبة:</span>
-              <span id="summary-game" class="font-bold text-white">-</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">الباقة:</span>
-              <span id="summary-package" class="font-bold text-cyan-300">لم يتم الاختيار</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">Player ID:</span>
-              <span id="summary-player-id" class="font-bold text-white font-mono">-</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">رقم الهاتف:</span>
-              <span id="summary-phone" class="font-bold text-slate-300 font-mono">-</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">مرجع MoMo:</span>
-              <span id="summary-momo-ref" class="font-bold text-yellow-300 font-mono">-</span>
-            </div>
-          </div>
-
-          <div class="border-t border-white/10 pt-4 flex items-center justify-between">
-            <span class="text-slate-300 font-bold">الإجمالي المطلوب:</span>
-            <span id="summary-total" class="text-2xl font-black text-yellow-400">0</span>
-          </div>
-
-          <button
-            id="submit-order-btn"
-            type="button"
-            onclick="submitOrder()"
-            class="w-full btn-primary font-black py-4 px-5 rounded-2xl flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <i class="fa-solid fa-paper-plane"></i>
-            تأكيد الطلب وإرساله للإدارة
-          </button>
-
-          <p class="text-[11px] text-center text-slate-400 leading-relaxed">
-            سيتم حفظ طلبك برقم مرجعي فوري داخل النظام بحالة <strong class="text-amber-400">قيد المراجعة</strong> مع خيار إرساله عبر واتساب أيضاً.
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer with Subtle Admin Lock Icon -->
-    <footer class="border-t border-white/10 bg-slate-950/70 mt-12">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-        <p>© 2026 <span id="footer-shop-name" class="text-white font-bold">Shadow Shop</span> — جميع الحقوق محفوظة.</p>
-        <div class="flex items-center gap-3">
-          <span>الدفع عبر MTN MoMo فقط</span>
-          <button
-            type="button"
-            onclick="openAdminLogin()"
-            title="دخول الإدارة"
-            class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-600 hover:text-yellow-400 flex items-center justify-center transition cursor-pointer"
-          >
-            <i class="fa-solid fa-lock text-xs"></i>
-          </button>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 2. PRIVATE ADMIN PANEL (FULL CONTROL)                     -->
-  <!-- ========================================================= -->
-  <div id="admin-view" class="hidden min-h-screen flex flex-col bg-slate-950">
-    <!-- Admin Header -->
-    <header class="sticky top-0 z-30 glass-strong border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-yellow-400/20 border border-yellow-400/40 text-yellow-400 flex items-center justify-center">
-            <i class="fa-solid fa-user-shield text-lg"></i>
-          </div>
-          <div>
-            <h2 class="text-base sm:text-lg font-black text-white">لوحة تحكم الإدارة الكاملة</h2>
-            <p class="text-[11px] text-cyan-400 font-semibold">تحكم كامل في الطلبات، الألعاب، الباقات، الأسعار، والإعدادات</p>
-          </div>
-        </div>
-        <button
-          onclick="logoutAdmin()"
-          class="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer"
-        >
-          <i class="fa-solid fa-store"></i>
-          <span>العودة للمتجر</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Admin Navigation Tabs -->
-    <div class="border-b border-white/10 bg-slate-900/70 overflow-x-auto">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 py-2.5 min-w-max">
-        <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-list-check"></i> الطلبات
-          <span id="pending-count-badge" class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
-        </button>
-        <button onclick="switchAdminTab('games')" id="admin-tab-games" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-gamepad"></i> الألعاب
-        </button>
-        <button onclick="switchAdminTab('packages')" id="admin-tab-packages" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-boxes-stacked"></i> الباقات والأسعار
-        </button>
-        <button onclick="switchAdminTab('settings')" id="admin-tab-settings" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-gear"></i> الإعدادات والنسخ الاحتياطي
-        </button>
-      </div>
+      <span class="text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1 rounded-full">متاح للشحن</span>
     </div>
 
-    <!-- Admin Body -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <!-- TAB 1: ORDERS -->
-      <section id="admin-panel-orders" class="admin-panel space-y-6">
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div class="glass rounded-2xl p-5 border-r-4 border-cyan-400">
-            <p class="text-xs text-slate-400 font-semibold">إجمالي الطلبات</p>
-            <p id="stat-total-orders" class="text-3xl font-black text-white mt-1">0</p>
-          </div>
-          <div class="glass rounded-2xl p-5 border-r-4 border-amber-400">
-            <p class="text-xs text-slate-400 font-semibold">قيد المراجعة</p>
-            <p id="stat-pending-orders" class="text-3xl font-black text-amber-400 mt-1">0</p>
-          </div>
-          <div class="glass rounded-2xl p-5 border-r-4 border-emerald-400">
-            <p class="text-xs text-slate-400 font-semibold">الإيرادات المكتملة</p>
-            <p id="stat-revenue" class="text-2xl font-black text-emerald-400 mt-1">0</p>
-          </div>
-          <div class="glass rounded-2xl p-5 border-r-4 border-yellow-400">
-            <p class="text-xs text-slate-400 font-semibold">مبالغ قيد التحقق</p>
-            <p id="stat-pending-amount" class="text-2xl font-black text-yellow-400 mt-1">0</p>
-          </div>
-        </div>
+    <!-- Step 1: Games -->
+    <div class="space-y-3">
+      <h2 class="text-base font-extrabold text-white">1. اختر اللعبة</h2>
+      <div id="games-container" class="grid grid-cols-3 gap-3"></div>
+    </div>
 
-        <!-- Search, Filter & Actions -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="setOrderFilter('all')" id="filter-all" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">الكل</button>
-            <button onclick="setOrderFilter('قيد المراجعة')" id="filter-pending" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">قيد المراجعة</button>
-            <button onclick="setOrderFilter('تم الشحن')" id="filter-completed" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">تم الشحن</button>
-            <button onclick="setOrderFilter('ملغي')" id="filter-cancelled" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">ملغي</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input
-              id="order-search-input"
-              type="text"
-              oninput="renderAdminOrders()"
-              placeholder="بحث برقم الطلب أو ID أو مرجع MoMo..."
-              class="bg-slate-900 border border-white/10 focus:border-cyan-400 rounded-xl px-3.5 py-2 text-xs text-white outline-none w-60"
-            />
-            <button onclick="clearAllOrders()" class="text-xs bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 px-3 py-2 rounded-xl font-bold cursor-pointer">
-              <i class="fa-solid fa-trash-can ml-1"></i> مسح الكل
-            </button>
-          </div>
-        </div>
-
-        <!-- Orders Table -->
-        <div class="glass rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-right min-w-[940px]">
-              <thead class="bg-slate-900/90 text-slate-400 text-xs border-b border-white/10">
-                <tr>
-                  <th class="px-4 py-3.5">رقم الطلب</th>
-                  <th class="px-4 py-3.5">التاريخ</th>
-                  <th class="px-4 py-3.5">اللعبة والباقة</th>
-                  <th class="px-4 py-3.5">السعر</th>
-                  <th class="px-4 py-3.5">Player ID</th>
-                  <th class="px-4 py-3.5">الهاتف / مرجع MoMo</th>
-                  <th class="px-4 py-3.5">الحالة</th>
-                  <th class="px-4 py-3.5">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="admin-orders-tbody" class="divide-y divide-white/5"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: GAMES MANAGEMENT -->
-      <section id="admin-panel-games" class="admin-panel hidden space-y-6">
-        <div class="glass rounded-2xl p-5 sm:p-6 space-y-4">
-          <h3 class="text-base sm:text-lg font-extrabold text-white">إضافة لعبة جديدة</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">الاسم بالإنجليزية</label>
-              <input id="game-name" type="text" placeholder="COD Mobile" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">الاسم بالعربية</label>
-              <input id="game-label" type="text" placeholder="كول أوف ديوتي" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">الوحدة</label>
-              <input id="game-unit" type="text" placeholder="CP" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">الأيقونة</label>
-              <select id="game-icon" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400">
-                <option value="fa-gamepad">يد تحكم</option>
-                <option value="fa-crosshairs">تصويب</option>
-                <option value="fa-fire-flame-curved">شعلة</option>
-                <option value="fa-futbol">كرة قدم</option>
-                <option value="fa-shield-halved">درع</option>
-                <option value="fa-gem">جوهرة</option>
-              </select>
-            </div>
-            <div class="flex items-end">
-              <button onclick="addGame()" class="w-full btn-primary font-black py-2.5 px-4 rounded-xl text-sm cursor-pointer">
-                <i class="fa-solid fa-plus ml-1"></i> إضافة لعبة
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass rounded-2xl p-5 sm:p-6 space-y-4">
-          <h3 class="text-base font-extrabold text-white">الألعاب الحالية (يمكنك التعديل أو الإخفاء أو الحذف)</h3>
-          <div id="admin-games-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: PACKAGES & PRICES -->
-      <section id="admin-panel-packages" class="admin-panel hidden space-y-6">
-        <div class="glass rounded-2xl p-5 sm:p-6 space-y-4">
-          <h3 class="text-base sm:text-lg font-extrabold text-white">إضافة باقة جديدة</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">اللعبة</label>
-              <select id="pkg-game" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400"></select>
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">اسم الباقة</label>
-              <input id="pkg-name" type="text" placeholder="مثال: 660 UC" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">السعر</label>
-              <input id="pkg-price" type="number" min="1" placeholder="14500" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">شارة (اختياري)</label>
-              <input id="pkg-badge" type="text" placeholder="الأكثر طلباً" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div class="flex items-end">
-              <button onclick="addPackage()" class="w-full btn-primary font-black py-2.5 px-4 rounded-xl text-sm cursor-pointer">
-                <i class="fa-solid fa-plus ml-1"></i> إضافة الباقة
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass rounded-2xl p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-base font-extrabold text-white">الباقات الحالية (تعديل مباشر أو حذف)</h3>
-            <select id="admin-pkg-filter" onchange="renderAdminPackages()" class="bg-slate-950 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white outline-none"></select>
-          </div>
-          <div id="admin-packages-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-      </section>
-
-      <!-- TAB 4: SETTINGS & BACKUP -->
-      <section id="admin-panel-settings" class="admin-panel hidden space-y-6">
-        <div class="glass rounded-2xl p-5 sm:p-7 space-y-5 max-w-3xl">
-          <h3 class="text-lg font-extrabold text-white border-b border-white/10 pb-3">إعدادات المتجر و MTN MoMo</h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">اسم المتجر (إنجليزي)</label>
-              <input id="set-shop-name" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">الوصف الفرعي (عربي)</label>
-              <input id="set-shop-subtitle" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">العملة</label>
-              <input id="set-currency" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-yellow-400 outline-none focus:border-yellow-400 font-mono" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">مدة التنفيذ</label>
-              <input id="set-delivery-time" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">حالة المتجر</label>
-              <select id="set-store-open" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400">
-                <option value="true">مفتوح ويستقبل الطلبات</option>
-                <option value="false">مغلق مؤقتاً</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">رقم واتساب (مع رمز الدولة بدون +)</label>
-              <input id="set-whatsapp" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400 font-mono" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">رمز الدخول السري للإدارة (PIN)</label>
-              <input id="set-admin-pin" type="text" maxlength="10" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400 font-mono" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">كود / رقم MTN MoMo</label>
-              <input id="set-momo-code" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-yellow-400 outline-none focus:border-yellow-400 font-mono" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">اسم صاحب حساب MoMo</label>
-              <input id="set-momo-name" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-yellow-400" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-400 mb-1.5">نص شريط الإعلان العلوي</label>
-            <input id="set-announcement" type="text" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400" />
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-400 mb-1.5">تعليمات الدفع عبر MTN MoMo</label>
-            <textarea id="set-momo-instructions" rows="2" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-yellow-400"></textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button onclick="saveSettings()" class="btn-primary font-black px-6 py-3 rounded-xl text-sm cursor-pointer">
-              <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الإعدادات
-            </button>
-            <button onclick="exportBackup()" class="bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 font-bold px-4 py-3 rounded-xl text-sm cursor-pointer">
-              <i class="fa-solid fa-download ml-1"></i> تصدير نسخة JSON
-            </button>
-            <label class="bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold px-4 py-3 rounded-xl text-sm cursor-pointer">
-              <i class="fa-solid fa-upload ml-1"></i> استيراد JSON
-              <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
-            </label>
-            <button onclick="resetFactoryData()" class="bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold px-4 py-3 rounded-xl text-sm cursor-pointer">
-              <i class="fa-solid fa-rotate-left ml-1"></i> استعادة الافتراضي
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
+    <!-- Step 2: Packages -->
+    <div class="space-y-3">
+      <h2 class="text-base font-extrabold text-white">2. اختر الباقة</h2>
+      <div id="packages-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODALS                                                    -->
-  <!-- ========================================================= -->
+  <script>
+    const games = [
+      { id: 'pubg', name: 'ببجي موبايل', icon: 'fa-crosshairs' },
+      { id: 'freefire', name: 'فري فاير', icon: 'fa-fire-flame-curved' },
+      { id: 'efootball', name: 'إي فوتبول', icon: 'fa-futbol' }
+    ];
 
-  <!-- Order Confirmation Modal -->
-  <div id="order-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-strong rounded-3xl p-6 sm:p-8 w-full max-w-md space-y-5 text-center shadow-2xl border border-yellow-400/20">
-      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald
+    const packages = [
+      { id: 'p1', game: 'pubg', name: '60 شدة', price: '1,500 RWF' },
+      { id: 'p2', game: 'pubg', name: '325 شدة', price: '7,500 RWF' },
+      { id: 'p3', game: 'pubg', name: '660 شدة', price: '14,500 RWF' },
+      { id: 'p4', game: 'pubg', name: '1800 شدة', price: '36,000 RWF' },
+      { id: 'f1', game: 'freefire', name: '100 جوهرة', price: '1,800 RWF' },
+      { id: 'f2', game: 'freefire', name: '310 جوهرة', price: '5,200 RWF' },
+      { id: 'e1', game: 'efootball', name: '130 كوينز', price: '2,000 RWF' }
+    ];
+
+    let selectedGame = 'pubg';
+
+    function renderGames() {
+      const el = document.getElementById('games-container');
+      el.innerHTML = games.map(g => `
+        <button onclick="selectGame('${g.id}')"
+          class="p-4 rounded-2xl border transition flex flex-col items-center gap-2 cursor-pointer ${selectedGame === g.id ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'glass border-white/10 text-slate-300'}">
+          <i class="fa-solid ${g.icon} text-lg text-yellow-400"></i>
+          <span class="text-sm font-bold">${g.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderPackages() {
+      const el = document.getElementById('packages-container');
+      const list = packages.filter(p => p.game === selectedGame);
+      el.innerHTML = list.map(p => `
+        <div class="glass rounded-2xl p-4 flex flex-col justify-between gap-3 border border-white/10">
+          <span class="font-black text-white text-base">${p.name}</span>
+          <span class="font-bold text-yellow-400 text-sm">${p.price}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectGame(id) {
+      selectedGame = id;
+      renderGames();
+      renderPackages();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGames();
+      renderPackages();
+    });
+  </script>
+</body>
+</html>
