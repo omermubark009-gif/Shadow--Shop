@@ -1,133 +1,90 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHADOW SHOP | Your Gaming World</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080b12;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;background:#111827;border-bottom:2px solid #00e5a0}
-.logo{font-size:30px;font-weight:bold;color:#00e5a0}
-header p{color:#aaa;margin-top:8px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#102e32,#241334)}
-.hero h1{font-size:36px;margin-bottom:15px}
-.green{color:#00e5a0}
-.container{max-width:950px;margin:auto;padding:25px 15px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#151f30;padding:25px;border-radius:15px;text-align:center;border:1px solid #29394e}
-.emoji{font-size:55px;margin-bottom:15px}
-.card h2{color:#00e5a0;margin-bottom:10px}
-.card p{color:#aaa}
-button{background:#00e5a0;color:#06120d;border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;margin-top:15px}
-button:hover{background:#00bd85}
-.panel{background:#151f30;padding:25px;border-radius:15px;margin-top:30px}
-input,select{width:100%;padding:14px;margin-top:12px;background:#091321;color:white;border:1px solid #34445a;border-radius:8px}
-footer{text-align:center;padding:30px;color:#888}
+.game-gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.game-card {
+  background:#151f30;
+  border:1px solid #00e5a044;
+  border-radius:16px;
+  overflow:hidden;
+  text-align:center;
+}
+.game-card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+.game-info {padding:18px}
+.game-info h2 {color:#00e5a0}
+.packages {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+.package {
+  background:#0b1422;
+  padding:10px 5px;
+  border-radius:9px;
+  font-size:13px;
+}
+.package button {font-size:12px}
 </style>
-</head>
-<body>
 
-<header>
-<div class="logo">SHADOW SHOP 🎮</div>
-<p>Your Gaming World</p>
-</header>
+<h2>CHOOSE YOUR GAME</h2>
 
-<section class="hero">
-<h1>LEVEL UP YOUR <span class="green">GAME!</span></h1>
-<p>Welcome to SHADOW SHOP</p>
-<p>Gaming Store in Rwanda 🇷🇼</p>
-</section>
+<div class="game-gallery">
 
-<div class="container">
-<h2 style="margin-bottom:20px">CHOOSE YOUR GAME</h2>
-
-<div class="games">
-
-<div class="card">
-<div class="emoji">🔫</div>
+<div class="game-card">
+<img src="pubg-logo.png" alt="PUBG Mobile">
+<div class="game-info">
 <h2>PUBG MOBILE</h2>
-<p>UC Top Up</p>
-<button onclick="choose('PUBG Mobile')">SELECT GAME</button>
+<p>UC TOP UP</p>
+<div class="packages">
+<div class="package">Small UC<button onclick="buy('PUBG Mobile','Small UC')">Select</button></div>
+<div class="package">Medium UC<button onclick="buy('PUBG Mobile','Medium UC')">Select</button></div>
+<div class="package">Large UC<button onclick="buy('PUBG Mobile','Large UC')">Select</button></div>
+</div>
+</div>
 </div>
 
-<div class="card">
-<div class="emoji">🔥</div>
+<div class="game-card">
+<img src="freefire-logo.png" alt="Free Fire">
+<div class="game-info">
 <h2>FREE FIRE</h2>
-<p>Diamonds Top Up</p>
-<button onclick="choose('Free Fire')">SELECT GAME</button>
+<p>DIAMONDS TOP UP</p>
+<div class="packages">
+<div class="package">Small Diamonds<button onclick="buy('Free Fire','Small Diamonds')">Select</button></div>
+<div class="package">Medium Diamonds<button onclick="buy('Free Fire','Medium Diamonds')">Select</button></div>
+<div class="package">Large Diamonds<button onclick="buy('Free Fire','Large Diamonds')">Select</button></div>
+</div>
+</div>
 </div>
 
-<div class="card">
-<div class="emoji">⚽</div>
+<div class="game-card">
+<img src="efootball-logo.png" alt="eFootball PES">
+<div class="game-info">
 <h2>eFOOTBALL PES</h2>
-<p>Coins Top Up</p>
-<button onclick="choose('eFootball PES')">SELECT GAME</button>
+<p>COINS TOP UP</p>
+<div class="packages">
+<div class="package">Small Coins<button onclick="buy('eFootball PES','Small Coins')">Select</button></div>
+<div class="package">Medium Coins<button onclick="buy('eFootball PES','Medium Coins')">Select</button></div>
+<div class="package">Large Coins<button onclick="buy('eFootball PES','Large Coins')">Select</button></div>
+</div>
+</div>
 </div>
 
 </div>
-
-<div class="panel" id="order">
-<h2>🛒 PLACE YOUR ORDER</h2>
-
-<form onsubmit="order(event)">
-<select id="game" required>
-<option value="">Choose Game</option>
-<option>PUBG Mobile</option>
-<option>Free Fire</option>
-<option>eFootball PES</option>
-</select>
-
-<input id="player" placeholder="Player ID / UID" required>
-
-<select id="package" required>
-<option value="">Choose Package</option>
-<option>Small Package</option>
-<option>Medium Package</option>
-<option>Large Package</option>
-</select>
-
-<button type="submit">SUBMIT ORDER</button>
-</form>
-
-<p id="result" style="margin-top:15px;color:#00e5a0"></p>
-</div>
-
-<div class="panel">
-<h2>💳 PAYMENT</h2>
-<p style="margin-top:12px;color:#aaa">MTN Mobile Money Rwanda</p>
-<p style="margin-top:8px;color:#aaa">Payment details will be confirmed by the store owner.</p>
-</div>
-
-</div>
-
-<footer>
-SHADOW SHOP © 2026<br>
-Your Gaming World
-</footer>
 
 <script>
-function choose(name){
-document.getElementById('game').value=name;
-document.getElementById('order').scrollIntoView({behavior:'smooth'});
-}
-
-function order(e){
-e.preventDefault();
-let game=document.getElementById('game').value;
-let player=document.getElementById('player').value;
-let pack=document.getElementById('package').value;
-
-let orders=JSON.parse(localStorage.getItem('shadow_orders')||'[]');
-orders.push({game,player,pack,date:new Date().toLocaleString()});
-localStorage.setItem('shadow_orders',JSON.stringify(orders));
-
-document.getElementById('result').textContent=
-'Order saved on this device! Contact the store owner to confirm payment and delivery.';
-e.target.reset();
+function buy(game, pack) {
+  document.getElementById('game').value = game;
+  document.getElementById('package').value = pack;
+  document.getElementById('order').scrollIntoView({
+    behavior:'smooth'
+  });
 }
 </script>
-
-</body>
-</html>
