@@ -6,414 +6,419 @@
   <title>Shadow Shop | شحن الألعاب</title>
   <style>
     :root {
-      --accent: #facc15;
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #1a2333;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #3b82f6;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.1);
     }
     * { box-sizing: border-box; }
-    body { font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 14px; }
-    .box { max-width: 760px; margin: auto; background: var(--card); padding: 20px; border-radius: 16px; border: 1px solid var(--border); }
-    .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand { margin: 0; color: var(--accent); font-size: 26px; }
-    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .banner { background: #1f2937; color: var(--accent); padding: 10px 14px; border-radius: 10px; font-size: 14px; margin: 14px 0; text-align: center; }
-    .closed-box { background: #450a0a; border: 1px solid #991b1b; color: #fecaca; padding: 16px; border-radius: 12px; text-align: center; margin: 14px 0; }
-    .tabs, .packages, .filters, .stats, .admin-tabs { display: grid; gap: 10px; margin: 12px 0; }
-    .tabs { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
-    .packages { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-    .stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
-    .filters, .admin-tabs { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
-    button, input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; }
-    button { cursor: pointer; font-weight: bold; }
-    .active { border-color: var(--accent); background: #272210; color: var(--accent); }
-    .primary { background: var(--accent); color: #0d1117; border: none; margin-top: 10px; }
-    .secondary { background: #21262d; margin-top: 8px; }
-    .danger { background: #7f1d1d; color: #fecaca; border: none; }
-    .pkg-btn { position: relative; text-align: center; padding: 14px 10px; }
-    .badge { display: inline-block; background: var(--accent); color: #0d1117; font-size: 11px; padding: 2px 6px; border-radius: 99px; margin-bottom: 4px; }
-    .momo-box { background: var(--bg); border-right: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-top: 12px; }
-    .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .row > button { width: auto; padding: 8px 12px; }
-    .stat-card { background: var(--bg); border: 1px solid var(--border); padding: 10px; border-radius: 10px; text-align: center; }
-    .stat-card strong { display: block; font-size: 18px; color: var(--accent); }
-    .item-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 8px; }
-    .admin { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #484f58; display: none; }
-    .admin-section { display: none; margin-top: 12px; }
-    .admin-section.show { display: block; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,15,23,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.3px; }
+    .container { max-width: 760px; margin: 18px auto; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .option-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .option-btn.active {
+      border-color: var(--accent);
+      background: rgba(59,130,246,0.18);
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-green { background: var(--accent-2); color: #06210f; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.35);
+      display: none;
+      font-size: 14px;
+    }
+    .admin-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(19,26,38,0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+    }
+    .admin-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .order-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--card-2);
+      font-size: 14px;
+    }
     .muted { color: var(--muted); font-size: 13px; }
-    .msg { margin-top: 10px; color: #4ade80; font-size: 14px; font-weight: bold; }
-    .footer { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
-    .lock-btn { width: auto; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 10px; font-size: 12px; }
-    label { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="header">
-      <div>
-        <h1 class="brand" id="storeNameView"></h1>
-        <p class="subtitle" id="storeDescView"></p>
+  <header>
+    <div class="brand">Shadow Shop</div>
+    <div class="muted">شحن سريع ومباشر</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. اختر اللعبة</h2>
+      <div id="gamesGrid" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. اختر الباقة</h2>
+      <div id="packagesGrid" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. بيانات الحساب والدفع</h2>
+      <label for="playerId">معرف اللاعب (ID / UID)</label>
+      <input id="playerId" type="text" placeholder="أدخل ID الحساب" />
+
+      <label for="paymentMethod">طريقة الدفع</label>
+      <select id="paymentMethod">
+        <option value="MTN MoMo">MTN MoMo</option>
+        <option value="تحويل مباشر">تحويل مباشر</option>
+      </select>
+
+      <label for="contactPhone">رقم للتواصل</label>
+      <input id="contactPhone" type="tel" placeholder="مثال: 078..." />
+
+      <button id="submitOrderBtn" class="btn btn-green" type="button">تأكيد الطلب</button>
+      <div id="orderMsg" class="msg"></div>
+    </section>
+  </main>
+
+  <div class="admin-bar">
+    <span class="muted" id="statusLabel">جاهز لاستقبال الطلبات</span>
+    <button id="openAdminBtn" class="admin-btn" type="button">🔒 الإدارة</button>
+  </div>
+
+  <!-- نافذة الدخول واللوحة -->
+  <div id="adminModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0;">لوحة الإدارة</h2>
+        <button id="closeAdminBtn" class="admin-btn" type="button">إغلاق</button>
       </div>
-    </div>
 
-    <div class="banner" id="bannerView"></div>
+      <div id="pinGate">
+        <label for="pinInput">أدخل رمز PIN (الافتراضي: 1234)</label>
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="1234" />
+        <button id="unlockBtn" class="btn" type="button">دخول</button>
+        <div id="pinError" class="muted" style="color:#f87171; margin-top:8px;"></div>
+      </div>
 
-    <div id="closedBox" class="closed-box" style="display:none;">
-      <strong id="closedTextView"></strong>
-    </div>
-
-    <div id="storeBody">
-      <div class="tabs" id="gameTabs"></div>
-      <div class="packages" id="packagesList"></div>
-
-      <label>معرف اللاعب (Player ID)</label>
-      <input id="playerId" placeholder="مثال: 5123456789" />
-
-      <label>رقم هاتفك أو اسم المحوّل (اختياري لتأكيد التحويل أسرع)</label>
-      <input id="buyerNote" placeholder="مثال: 078XXXXXXX أو اسمك في MoMo" />
-
-      <div class="momo-box">
-        <div class="row">
-          <div>
-            <strong>الدفع عبر MTN MoMo</strong>
-            <div class="muted" id="momoText"></div>
-            <div class="muted" id="momoHintView"></div>
-          </div>
-          <button type="button" class="secondary" style="margin:0" onclick="copyText(state.settings.momoCode, 'تم نسخ كود MTN MoMo')">نسخ الكود</button>
+      <div id="adminPanel" style="display:none;">
+        <div class="card" style="margin-top:10px;">
+          <h2>إضافة لعبة جديدة</h2>
+          <label for="newGameName">اسم اللعبة</label>
+          <input id="newGameName" type="text" placeholder="مثال: زازا" />
+          <label for="newGamePackages">الباقات (مفصولة بفاصلة)</label>
+          <input id="newGamePackages" type="text" placeholder="60 شدة - 1$, 300 شدة - 5$" />
+          <button id="addGameBtn" class="btn btn-green" type="button">حفظ اللعبة</button>
         </div>
-      </div>
 
-      <button type="button" class="primary" onclick="submitOrder()">تأكيد الطلب وإرساله للإدارة</button>
-      <button type="button" class="secondary" onclick="sendWhatsApp()">إرسال نسخة إلى واتساب</button>
-    </div>
-
-    <div class="msg" id="statusMsg"></div>
-
-    <div class="footer">
-      <span id="footerTextView"></span>
-      <button type="button" class="lock-btn" onclick="toggleAdmin()">🔒 الإدارة</button>
-    </div>
-
-    <!-- لوحة الإدارة الشاملة -->
-    <div class="admin" id="adminPanel">
-      <div class="row">
-        <h2 style="margin:0;color:var(--accent);">لوحة تحكم المتجر الشاملة</h2>
-        <button type="button" class="secondary" style="margin:0;width:auto;" onclick="lockAdmin()">إغلاق</button>
-      </div>
-
-      <div class="admin-tabs">
-        <button type="button" id="at-orders" class="active" onclick="showAdminTab('orders')">الطلبات</button>
-        <button type="button" id="at-games" onclick="showAdminTab('games')">الألعاب</button>
-        <button type="button" id="at-packages" onclick="showAdminTab('packages')">الباقات</button>
-        <button type="button" id="at-brand" onclick="showAdminTab('brand')">الهوية والمظهر</button>
-        <button type="button" id="at-settings" onclick="showAdminTab('settings')">الدفع والأمان</button>
-      </div>
-
-      <!-- 1. الطلبات -->
-      <div id="sec-orders" class="admin-section show">
-        <div class="stats" id="statsWrap"></div>
-        <div class="filters">
-          <button type="button" onclick="setFilter('الكل')">الكل</button>
-          <button type="button" onclick="setFilter('قيد المراجعة')">قيد المراجعة</button>
-          <button type="button" onclick="setFilter('تم الشحن')">تم الشحن</button>
-          <button type="button" onclick="setFilter('ملغي')">ملغي</button>
+        <div class="card">
+          <h2>تغيير رمز PIN</h2>
+          <input id="newPinInput" type="password" inputmode="numeric" placeholder="رمز جديد (4 أرقام أو أكثر)" />
+          <button id="savePinBtn" class="btn" type="button">تحديث الرمز</button>
         </div>
-        <div id="ordersList"></div>
-      </div>
 
-      <!-- 2. الألعاب -->
-      <div id="sec-games" class="admin-section">
-        <div class="grid-2">
-          <div>
-            <label>اسم اللعبة الجديدة</label>
-            <input id="newGameName" placeholder="مثال: Call of Duty" />
-          </div>
-          <div style="display:flex;align-items:end;">
-            <button type="button" class="primary" style="margin:0;" onclick="addGame()">إضافة لعبة</button>
-          </div>
+        <div class="card">
+          <h2>الطلبات المسجلة</h2>
+          <div id="ordersList"></div>
+          <button id="clearOrdersBtn" class="btn btn-danger" type="button">مسح كل الطلبات</button>
         </div>
-        <div id="gamesAdminList"></div>
-      </div>
-
-      <!-- 3. الباقات -->
-      <div id="sec-packages" class="admin-section">
-        <label>اختر اللعبة</label>
-        <select id="pkgGameSelect" onchange="renderPackagesAdmin()"></select>
-        <div class="grid-2">
-          <div>
-            <label>اسم الباقة</label>
-            <input id="newPkgName" placeholder="مثال: 660 UC" />
-          </div>
-          <div>
-            <label>السعر (رقم فقط)</label>
-            <input id="newPkgPrice" type="number" placeholder="14500" />
-          </div>
-        </div>
-        <label>وسم ترويجي (اختياري)</label>
-        <input id="newPkgBadge" placeholder="مثال: الأكثر مبيعاً أو خصم" />
-        <button type="button" class="primary" onclick="addPackage()">إضافة باقة</button>
-        <div id="packagesAdminList"></div>
-      </div>
-
-      <!-- 4. الهوية والمظهر -->
-      <div id="sec-brand" class="admin-section">
-        <label>اسم المتجر</label>
-        <input id="sStoreName" />
-        <label>الوصف القصير تحت الاسم</label>
-        <input id="sStoreDesc" />
-        <label>شريط الإعلانات العلوي</label>
-        <input id="sBanner" />
-        <label>نص التذييل (أسفل الموقع)</label>
-        <input id="sFooter" />
-        <div class="grid-2">
-          <div>
-            <label>اللون الرئيسي للمتجر</label>
-            <input id="sAccent" type="color" style="height:44px;padding:4px;" />
-          </div>
-          <div>
-            <label>لون الخلفية</label>
-            <input id="sBg" type="color" style="height:44px;padding:4px;" />
-          </div>
-        </div>
-        <label>حالة المتجر</label>
-        <select id="sOpen">
-          <option value="open">مفتوح ويستقبل الطلبات</option>
-          <option value="closed">مغلق مؤقتاً (صيانة)</option>
-        </select>
-        <label>رسالة الإغلاق المؤقت</label>
-        <input id="sClosedMsg" />
-        <button type="button" class="primary" onclick="saveBrandSettings()">حفظ الهوية والمظهر</button>
-      </div>
-
-      <!-- 5. الدفع والأمان والنسخ الاحتياطي -->
-      <div id="sec-settings" class="admin-section">
-        <label>رقم واتساب (بالكود الدولي بدون +)</label>
-        <input id="sWhatsapp" />
-        <label>كود أو رقم MTN MoMo</label>
-        <input id="sMomoCode" />
-        <label>تعليمات الدفع للعميل</label>
-        <input id="sMomoHint" />
-        <label>العملة المعروضة</label>
-        <input id="sCurrency" placeholder="RWF" />
-        <label>رمز PIN الجديد للوحة الإدارة</label>
-        <input id="sPin" />
-        <button type="button" class="primary" onclick="savePaySettings()">حفظ إعدادات الدفع والأمان</button>
-
-        <hr style="border-color:var(--border);margin:18px 0;" />
-        <div class="grid-2">
-          <button type="button" class="secondary" onclick="exportBackup()">تصدير نسخة احتياطية (JSON)</button>
-          <button type="button" class="secondary" onclick="document.getElementById('importFile').click()">استيراد نسخة احتياطية</button>
-        </div>
-        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
-        <button type="button" class="danger" style="margin-top:10px;" onclick="resetAll()">إعادة ضبط المتجر للافتراضي</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "shadow_shop_full_v3";
-    const defaultState = {
-      settings: {
-        storeName: "Shadow Shop",
-        storeDesc: "شحن سريع وموثوق للألعاب عبر MTN MoMo",
-        banner: "شحن فوري لـ PUBG Mobile و Free Fire و eFootball — متاح يومياً",
-        footer: "© Shadow Shop",
-        accent: "#facc15",
-        bg: "#0d1117",
-        isOpen: true,
-        closedMsg: "المتجر مغلق حالياً للتحديث، سنعود قريباً.",
-        whatsapp: "250780000000",
-        momoCode: "*182*1*1*078XXXXXXX#",
-        momoHint: "حوّل المبلغ ثم اضغط تأكيد الطلب أدناه.",
-        currency: "RWF",
-        pin: "1234"
-      },
-      games: ["PUBG Mobile", "Free Fire", "eFootball"],
-      packages: {
-        "PUBG Mobile": [
-          { name: "60 UC", price: 1500, badge: "" },
-          { name: "325 UC", price: 7500, badge: "الأكثر طلباً" }
-        ],
-        "Free Fire": [
-          { name: "100 Diamonds", price: 1300, badge: "" },
-          { name: "310 Diamonds", price: 4000, badge: "عرض" }
-        ],
-        "eFootball": [
-          { name: "130 Coins", price: 1800, badge: "" },
-          { name: "550 Coins", price: 7000, badge: "" }
-        ]
-      },
-      orders: [
-        { id: "#SH-1001", game: "PUBG Mobile", pkg: "60 UC", price: 1500, playerId: "5123456789", buyerNote: "0781234567", status: "قيد المراجعة", time: "اليوم" },
-        { id: "#SH-1002", game: "Free Fire", pkg: "100 Diamonds", price: 1300, playerId: "99887766", buyerNote: "", status: "تم الشحن", time: "اليوم" }
-      ]
+    const STORAGE_KEYS = {
+      games: "shadow_shop_games_v1",
+      orders: "shadow_shop_orders_v1",
+      pin: "shadow_shop_pin_v1"
     };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState;
-    let activeGame = state.games[0] || "";
-    let selectedPkg = null;
-    let currentFilter = "الكل";
-    let adminUnlocked = false;
+    const defaultGames = [
+      { name: "PUBG Mobile", packages: ["60 UC", "325 UC", "660 UC", "1800 UC"] },
+      { name: "Free Fire", packages: ["100 Diamonds", "310 Diamonds", "520 Diamonds"] },
+      { name: "eFootball", packages: ["130 Coins", "300 Coins", "1040 Coins"] },
+      { name: "زازا", packages: ["باقة صغيرة", "باقة متوسطة", "باقة كبيرة"] }
+    ];
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function notify(text) {
-      const el = document.getElementById("statusMsg");
-      el.textContent = text;
-      setTimeout(() => { if (el.textContent === text) el.textContent = ""; }, 4000);
-    }
-
-    function copyText(text, msg) {
-      if (navigator.clipboard) navigator.clipboard.writeText(text);
-      notify(msg);
-    }
-
-    function applyTheme() {
-      document.documentElement.style.setProperty("--accent", state.settings.accent || "#facc15");
-      document.documentElement.style.setProperty("--bg", state.settings.bg || "#0d1117");
-      document.title = state.settings.storeName + " | شحن الألعاب";
-      document.getElementById("storeNameView").textContent = state.settings.storeName;
-      document.getElementById("storeDescView").textContent = state.settings.storeDesc;
-      document.getElementById("bannerView").textContent = state.settings.banner;
-      document.getElementById("bannerView").style.display = state.settings.banner ? "block" : "none";
-      document.getElementById("momoText").textContent = state.settings.momoCode;
-      document.getElementById("momoHintView").textContent = state.settings.momoHint;
-      document.getElementById("footerTextView").textContent = state.settings.footer;
-      document.getElementById("closedBox").style.display = state.settings.isOpen ? "none" : "block";
-      document.getElementById("closedTextView").textContent = state.settings.closedMsg;
-      document.getElementById("storeBody").style.display = state.settings.isOpen ? "block" : "none";
-    }
-
-    function renderGameTabs() {
-      const wrap = document.getElementById("gameTabs");
-      wrap.innerHTML = "";
-      if (!state.games.includes(activeGame)) activeGame = state.games[0] || "";
-      state.games.forEach(g => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = g;
-        b.className = g === activeGame ? "active" : "";
-        b.onclick = () => { activeGame = g; renderGameTabs(); renderPackages(); };
-        wrap.appendChild(b);
-      });
-    }
-
-    function renderPackages() {
-      const wrap = document.getElementById("packagesList");
-      const list = state.packages[activeGame] || [];
-      selectedPkg = list[0] || null;
-      wrap.innerHTML = list.length ? "" : "<p class='muted'>لا توجد باقات لهذه اللعبة حالياً.</p>";
-      list.forEach((p, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "pkg-btn" + (i === 0 ? " active" : "");
-        b.innerHTML = `${p.badge ? `<span class="badge">${p.badge}</span><br>` : ""}<div>${p.name}</div><div class="muted">${Number(p.price).toLocaleString()}${state.settings.currency}</div>`;
-        b.onclick = () => {
-          wrap.querySelectorAll("button").forEach(el => el.classList.remove("active"));
-          b.classList.add("active");
-          selectedPkg = p;
-        };
-        wrap.appendChild(b);
-      });
-    }
-
-    function submitOrder() {
-      const playerId = document.getElementById("playerId").value.trim();
-      const buyerNote = document.getElementById("buyerNote").value.trim();
-      if (!playerId || !selectedPkg) return notify("أدخل Player ID واختر باقة أولاً.");
-      const order = {
-        id: "#SH-" + (1000 + state.orders.length + 1),
-        game: activeGame,
-        pkg: selectedPkg.name,
-        price: Number(selectedPkg.price) || 0,
-        playerId,
-        buyerNote,
-        status: "قيد المراجعة",
-        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
-      };
-      state.orders.unshift(order);
-      save();
-      renderOrders();
-      notify(`تم إرسال الطلب ${order.id} بنجاح وحفظه في الإدارة.`); }  function sendWhatsApp() { const playerId = document.getElementById("playerId").value.trim(); const buyerNote = document.getElementById("buyerNote").value.trim(); if (!playerId \vert{}\vert{} !selectedPkg) return notify("أدخل Player ID واختر باقة أولاً."); const msg = `طلب شحن - ${state.settings.storeName}%0Aاللعبة: ${activeGame}\%0Aالباقة: ${selectedPkg.name} (${selectedPkg.price}${state.settings.currency})%0AID اللاعب: ${playerId}\%0Aملاحظة التحويل: ${buyerNote || "-"}%0Aالدفع: MTN MoMo`;
-      window.open(`https://wa.me/${state.settings.whatsapp}?text=${msg}`, "_blank");
-    }
-
-    function toggleAdmin() {
-      const panel = document.getElementById("adminPanel");
-      if (adminUnlocked) {
-        panel.style.display = panel.style.display === "block" ? "none" : "block";
-        return;
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
       }
-      const code = prompt("أدخل رمز الإدارة (PIN):");
-      if (code !== state.settings.pin) return alert("الرمز غير صحيح.");
-      adminUnlocked = true;
-      panel.style.display = "block";
-      fillAdminInputs();
-      renderOrders();
-      renderGamesAdmin();
-      renderPkgGameSelect();
-      renderPackagesAdmin();
     }
 
-    function lockAdmin() {
-      document.getElementById("adminPanel").style.display = "none";
+    function saveJSON(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
     }
 
-    function showAdminTab(name) {
-      ["orders", "games", "packages", "brand", "settings"].forEach(t => {
-        document.getElementById("sec-" + t).classList.toggle("show", t === name);
-        document.getElementById("at-" + t).classList.toggle("active", t === name);
+    let games = loadJSON(STORAGE_KEYS.games, defaultGames);
+    let selectedGameIndex = 0;
+    let selectedPackage = games[0]?.packages?.[0] || "";
+
+    function renderShop() {
+      const gamesGrid = document.getElementById("gamesGrid");
+      const packagesGrid = document.getElementById("packagesGrid");
+      gamesGrid.innerHTML = "";
+      packagesGrid.innerHTML = "";
+
+      if (!games.length) {
+        games = defaultGames.slice();
+        saveJSON(STORAGE_KEYS.games, games);
+      }
+      if (selectedGameIndex >= games.length) selectedGameIndex = 0;
+
+      games.forEach((game, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (idx === selectedGameIndex ? " active" : "");
+        btn.textContent = game.name;
+        btn.addEventListener("click", () => {
+          selectedGameIndex = idx;
+          selectedPackage = games[idx].packages[0] || "";
+          renderShop();
+        });
+        gamesGrid.appendChild(btn);
       });
-    }
 
-    function fillAdminInputs() {
-      const s = state.settings;
-      document.getElementById("sStoreName").value = s.storeName;
-      document.getElementById("sStoreDesc").value = s.storeDesc;
-      document.getElementById("sBanner").value = s.banner;
-      document.getElementById("sFooter").value = s.footer;
-      document.getElementById("sAccent").value = s.accent;
-      document.getElementById("sBg").value = s.bg;
-      document.getElementById("sOpen").value = s.isOpen ? "open" : "closed";
-      document.getElementById("sClosedMsg").value = s.closedMsg;
-      document.getElementById("sWhatsapp").value = s.whatsapp;
-      document.getElementById("sMomoCode").value = s.momoCode;
-      document.getElementById("sMomoHint").value = s.momoHint;
-      document.getElementById("sCurrency").value = s.currency;
-      document.getElementById("sPin").value = s.pin;
-    }
+      const currentPackages = games[selectedGameIndex].packages || [];
+      if (!currentPackages.includes(selectedPackage)) {
+        selectedPackage = currentPackages[0] || "";
+      }
 
-    function setFilter(f) {
-      currentFilter = f;
-      renderOrders();
+      currentPackages.forEach((pkg) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (pkg === selectedPackage ? " active" : "");
+        btn.textContent = pkg;
+        btn.addEventListener("click", () => {
+          selectedPackage = pkg;
+          renderShop();
+        });
+        packagesGrid.appendChild(btn);
+      });
     }
 
     function renderOrders() {
-      const total = state.orders.length;
-      const pending = state.orders.filter(o => o.status === "قيد المراجعة").length;
-      const done = state.orders.filter(o => o.status === "تم الشحن");
-      const revenue = done.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const orders = loadJSON(STORAGE_KEYS.orders, []);
+      const container = document.getElementById("ordersList");
+      if (!orders.length) {
+        container.innerHTML = '<div class="muted">لا توجد طلبات حتى الآن.</div>';
+        return;
+      }
+      container.innerHTML = orders
+        .slice()
+        .reverse()
+        .map((o) => `
+          <div class="order-item">
+            <div><strong>${o.game}</strong> — ${o.pkg}</div>
+            <div class="muted">ID: ${o.playerId} | الدفع: ${o.paymentMethod} | هاتف: ${o.contactPhone || "-"}</div>
+            <div class="muted">${o.createdAt}</div>
+          </div>
+        `)
+        .join("");
+    }
 
-      document.getElementById("statsWrap").innerHTML = `
-        <div class="stat-card"><strong>${total}</strong><span class="muted">إجمالي الطلبات</span></div>
-        <div class="stat-card"><strong>${pending}</strong><span class="muted">قيد المراجعة</span></div>
-        <div class="stat-card"><strong>${revenue.toLocaleString()}${state.settings.currency}</strong><span class="muted">مبيعات مكتملة</span></div>
-      `;
+    document.getElementById("submitOrderBtn").addEventListener("click", () => {
+      const playerId = document.getElementById("playerId").value.trim();
+      const paymentMethod = document.getElementById("paymentMethod").value;
+      const contactPhone = document.getElementById("contactPhone").value.trim();
+      const msg = document.getElementById("orderMsg");
 
-      const wrap = document.getElementById("ordersList");
-      const list = state.orders.filter(o => currentFilter === "الكل" || o.status === currentFilter);
-      wrap.innerHTML = list.length ? "" : "<p class='muted'>لا توجد طلبات في هذا التصنيف.</p>";
-      list.forEach(o => {
-        const card = document.createElement("div");
-        card.className = "item-card";
-        card.innerHTML = `
-          <div class="row"><strong>${o.id} —${o.game}</strong><span class="muted">${o.status} \vert{}${o.time || ""}</span></div>
-          <div class="muted">${o.pkg} (${Number(o.price).toLocaleString()}${state.settings.currency}) | ID: ${o.playerId}${o.buyerNote ? `| ملاحظة: ${o.buyerNote}` : ""}</div>
-          <div class="row" style="margin-top:8px;">
-            <button type="button" class="secondary" style="margin:0;"
+      if (!playerId) {
+        msg.style.display = "block";
+        msg.textContent = "يرجى إدخال معرف اللاعب (ID) أولاً.";
+        return;
+      }
+
+      const orders = loadJSON(STORAGE_KEYS.orders, []);
+      orders.push({
+        game: games[selectedGameIndex].name,
+        pkg: selectedPackage,
+        playerId,
+        paymentMethod,
+        contactPhone,
+        createdAt: new Date().toLocaleString("ar")
+      });
+      saveJSON(STORAGE_KEYS.orders, orders);
+
+      document.getElementById("playerId").value = "";
+      msg.style.display = "block";
+      msg.textContent = "تم تسجيل طلبك بنجاح داخل لوحة الإدارة.";
+    });
+
+    const adminModal = document.getElementById("adminModal");
+    const pinGate = document.getElementById("pinGate");
+    const adminPanel = document.getElementById("adminPanel");
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      adminModal.classList.add("open");
+      pinGate.style.display = "block";
+      adminPanel.style.display = "none";
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").textContent = "";
+    });
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      adminModal.classList.remove("open");
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const entered = document.getElementById("pinInput").value.trim();
+      const savedPin = localStorage.getItem(STORAGE_KEYS.pin) || "1234";
+      if (entered === savedPin) {
+        pinGate.style.display = "none";
+        adminPanel.style.display = "block";
+        renderOrders();
+      } else {
+        document.getElementById("pinError").textContent = "رمز PIN غير صحيح.";
+      }
+    });
+
+    document.getElementById("addGameBtn").addEventListener("click", () => {
+      const name = document.getElementById("newGameName").value.trim();
+      const rawPkgs = document.getElementById("newGamePackages").value.trim();
+      if (!name) return;
+      const packages = rawPkgs
+        ? rawPkgs.split(",").map((s) => s.trim()).filter(Boolean)
+        : ["باقة أساسية"];
+      games.push({ name, packages });
+      saveJSON(STORAGE_KEYS.games, games);
+      selectedGameIndex = games.length - 1;
+      selectedPackage = packages[0];
+      document.getElementById("newGameName").value = "";
+      document.getElementById("newGamePackages").value = "";
+      renderShop();
+      alert("تمت إضافة اللعبة بنجاح.");
+    });
+
+    document.getElementById("savePinBtn").addEventListener("click", () => {
+      const nextPin = document.getElementById("newPinInput").value.trim();
+      if (nextPin.length < 4) {
+        alert("أدخل رمزاً من 4 أرقام على الأقل.");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.pin, nextPin);
+      document.getElementById("newPinInput").value = "";
+      alert("تم تحديث رمز PIN.");
+    });
+
+    document.getElementById("clearOrdersBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.orders);
+      renderOrders();
+    });
+
+    renderShop();
+  </script>
+</body>
+</html>
