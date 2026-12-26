@@ -1,90 +1,370 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<title>SHADOW SHOP</title>
 <style>
-.game-gallery {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:20px;
-}
-.game-card {
-  background:#151f30;
-  border:1px solid #00e5a044;
-  border-radius:16px;
-  overflow:hidden;
-  text-align:center;
-}
-.game-card img {
-  width:100%;
-  height:190px;
-  object-fit:cover;
-}
-.game-info {padding:18px}
-.game-info h2 {color:#00e5a0}
-.packages {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:15px;
-}
-.package {
-  background:#0b1422;
-  padding:10px 5px;
-  border-radius:9px;
-  font-size:13px;
-}
-.package button {font-size:12px}
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:white;font-family:Arial,Tahoma,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#0d1711;border-bottom:1px solid #263b2e}
+.logo{font-size:21px;font-weight:900;color:#40ee91}.logo span{color:white}
+.admin{background:#193524;color:#40ee91;border:1px solid #40ee91;padding:8px 11px;border-radius:8px;font-size:12px;cursor:pointer}
+.hero{text-align:center;padding:38px 12px;background:radial-gradient(ellipse at top,#17452b,#080d0b 75%)}
+.hero h1{font-size:30px;margin:8px}.hero h1 span{color:#40ee91}
+.hero p{color:#a5b5aa;font-size:12px;line-height:1.7}
+.container{max-width:1000px;margin:auto;padding:20px 12px}
+h2{font-size:19px;margin:10px 0}.subtitle{color:#9aaba0;font-size:12px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.game{min-width:0;border:1px solid #294332;border-radius:11px;overflow:hidden;background:#111b15;cursor:pointer}
+.game.active{border:2px solid #40ee91}
+.game img{width:100%;height:85px;object-fit:cover;display:block}
+.game-info{padding:8px 4px;text-align:center}.game-info h3{margin:0;color:#40ee91;font-size:12px}
+.game-info p{margin:5px 0 0;color:#9aaba0;font-size:10px}
+.packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.package{min-width:0;background:linear-gradient(145deg,#17251b,#101711);border:1px solid #294332;border-radius:11px;padding:11px 5px;text-align:center}
+.currency{font-size:10px;color:#40ee91}.amount{font-size:18px;font-weight:900;margin:7px 0;color:white}
+.price{font-size:13px;font-weight:bold;margin:8px 0}
+.buy{width:100%;padding:8px 3px;border:0;border-radius:7px;background:#40ee91;color:#06130b;font-size:11px;font-weight:bold;cursor:pointer}
+.buy:active{transform:scale(.97)}
+.panel{background:#111b15;border:1px solid #294332;border-radius:12px;padding:15px;margin-top:22px}
+input,textarea{width:100%;padding:11px;margin:7px 0;background:#09120c;border:1px solid #304536;border-radius:8px;color:white;font-size:13px}
+input[type=file]{padding:8px}
+label{display:block;font-size:12px;color:#c3d2c7;margin-top:9px}
+.hidden{display:none!important}
+footer{text-align:center;padding:23px;color:#84968a;border-top:1px solid #263b2e;margin-top:25px;font-size:11px}
+.receiver{background:#09120c;border:1px solid #304536;border-radius:9px;padding:12px;margin:12px 0;line-height:1.9}
+.receiver strong{color:#40ee91}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-actions button{flex:1;min-width:120px}
+.preview{max-width:100%;max-height:180px;display:none;margin:8px auto;border-radius:8px}
+.notice{font-size:11px;color:#a5b5aa;line-height:1.7}
+@media(min-width:650px){.games{grid-template-columns:repeat(3,150px)}.packages{grid-template-columns:repeat(4,minmax(0,1fr))}.game img{height:110px}.container{padding:28px 20px}}
+@media(max-width:350px){.game-info h3{font-size:10px}.amount{font-size:15px}.price{font-size:11px}.packages{gap:5px}}
 </style>
+</head>
+<body>
+<header>
+ <div class="logo">SHADOW <span>SHOP</span></div>
+ <button class="admin" onclick="showAdmin()">ADMIN</button>
+</header>
 
-<h2>CHOOSE YOUR GAME</h2>
+<section class="hero">
+ <h1>عالم الألعاب يبدأ <span>هنا</span></h1>
+ <p>اختار لعبتك وباقتك المفضلة</p>
+ <p>YOUR GAMING WORLD</p>
+</section>
 
-<div class="game-gallery">
+<main class="container">
+<h2>🎮 الألعاب</h2>
+<p class="subtitle">اختار اللعبة المناسبة ليك</p>
 
-<div class="game-card">
-<img src="pubg-logo.png" alt="PUBG Mobile">
-<div class="game-info">
-<h2>PUBG MOBILE</h2>
-<p>UC TOP UP</p>
-<div class="packages">
-<div class="package">Small UC<button onclick="buy('PUBG Mobile','Small UC')">Select</button></div>
-<div class="package">Medium UC<button onclick="buy('PUBG Mobile','Medium UC')">Select</button></div>
-<div class="package">Large UC<button onclick="buy('PUBG Mobile','Large UC')">Select</button></div>
-</div>
-</div>
-</div>
-
-<div class="game-card">
-<img src="freefire-logo.png" alt="Free Fire">
-<div class="game-info">
-<h2>FREE FIRE</h2>
-<p>DIAMONDS TOP UP</p>
-<div class="packages">
-<div class="package">Small Diamonds<button onclick="buy('Free Fire','Small Diamonds')">Select</button></div>
-<div class="package">Medium Diamonds<button onclick="buy('Free Fire','Medium Diamonds')">Select</button></div>
-<div class="package">Large Diamonds<button onclick="buy('Free Fire','Large Diamonds')">Select</button></div>
-</div>
-</div>
-</div>
-
-<div class="game-card">
-<img src="efootball-logo.png" alt="eFootball PES">
-<div class="game-info">
-<h2>eFOOTBALL PES</h2>
-<p>COINS TOP UP</p>
-<div class="packages">
-<div class="package">Small Coins<button onclick="buy('eFootball PES','Small Coins')">Select</button></div>
-<div class="package">Medium Coins<button onclick="buy('eFootball PES','Medium Coins')">Select</button></div>
-<div class="package">Large Coins<button onclick="buy('eFootball PES','Large Coins')">Select</button></div>
-</div>
-</div>
+<div class="games">
+ <div class="game active" onclick="chooseGame('pubg',this)">
+  <img src="https://placehold.co/400x250/17251b/40ee91?text=PUBG+MOBILE" alt="PUBG Mobile">
+  <div class="game-info"><h3>PUBG MOBILE</h3><p>UC - شدات</p></div>
+ </div>
+ <div class="game" onclick="chooseGame('freefire',this)">
+  <img src="https://placehold.co/400x250/251a13/ffb347?text=FREE+FIRE" alt="Free Fire">
+  <div class="game-info"><h3>FREE FIRE</h3><p>💎 جواهر</p></div>
+ </div>
+ <div class="game" onclick="chooseGame('pes',this)">
+  <img src="https://placehold.co/400x250/14202d/65baff?text=eFOOTBALL" alt="eFootball">
+  <div class="game-info"><h3>eFOOTBALL</h3><p>🪙 Coins</p></div>
+ </div>
 </div>
 
-</div>
+<section style="margin-top:28px">
+ <h2 id="gameTitle">باقات PUBG MOBILE</h2>
+ <p class="subtitle">الأسعار بالفرنك الرواندي RWF</p>
+ <div class="packages" id="packages"></div>
+</section>
+
+<section class="panel" id="order">
+ <h2>🛒 تفاصيل الطلب والتحويل</h2>
+ <form id="orderForm" onsubmit="submitOrder(event)">
+  <label>Player ID / UID</label>
+  <input id="player" placeholder="اكتب رقم اللاعب" required>
+
+  <label>الباقة المختارة</label>
+  <input id="selectedPackage" placeholder="اختار باقة أولاً" readonly required>
+
+  <label>السعر RWF</label>
+  <input id="selectedPrice" placeholder="السعر" readonly required>
+
+  <div class="receiver">
+   <div>رقم التحويل إليه: <strong id="receiverNumber">0799407429</strong></div>
+   <div>اسم المستلم: <strong id="receiverName">OmerMubark</strong></div>
+  </div>
+
+  <label for="senderNumber">رقم الهاتف الذي حوّلت منه</label>
+  <input id="senderNumber" inputmode="tel" placeholder="أدخل رقمك الذي تم التحويل منه" required>
+
+  <label for="receipt">صورة إيصال التحويل (اختياري)</label>
+  <input id="receipt" type="file" accept="image/*">
+  <img id="receiptPreview" class="preview" alt="معاينة إيصال التحويل">
+
+  <button class="buy" type="submit">إرسال الطلب للمراجعة</button>
+ </form>
+ <p id="message" class="subtitle"></p>
+ <p class="notice">يمكنك إرفاق صورة الإيصال أو إرسال الطلب بدونها. سيتم مراجعة التحويل من الإدارة.</p>
+</section>
+
+<section class="panel hidden" id="adminPanel">
+ <h2>🔐 ADMIN DASHBOARD</h2>
+ <p class="notice">إعدادات تجريبية محفوظة على هذا المتصفح فقط. لا تستخدم هذه النسخة لاستقبال مدفوعات حقيقية قبل ربط Firebase وتأمين تسجيل دخول الأدمن.</p>
+
+ <h3>تعديل بيانات الاستلام</h3>
+ <label>رقم التحويل الذي يظهر للزبائن</label>
+ <input id="editReceiverNumber" inputmode="tel">
+
+ <label>اسم المستلم الذي يظهر للزبائن</label>
+ <input id="editReceiverName">
+
+ <button class="buy" onclick="saveReceiver()">حفظ بيانات الاستلام</button>
+
+ <h3 style="margin-top:22px">الطلبات التجريبية</h3>
+ <div id="orders"></div>
+
+ <button class="buy" style="margin-top:12px" onclick="hideAdmin()">إغلاق</button>
+</section>
+</main>
+
+<footer>
+ <div class="logo">SHADOW SHOP</div>
+ YOUR GAMING WORLD © 2026
+</footer>
 
 <script>
-function buy(game, pack) {
-  document.getElementById('game').value = game;
-  document.getElementById('package').value = pack;
-  document.getElementById('order').scrollIntoView({
-    behavior:'smooth'
-  });
+const data={
+ pubg:{
+  title:"باقات PUBG MOBILE",
+  symbol:"UC - شدات",
+  items:[[60,1700],[325,7500],[660,15000],[1800,39000],[3850,78000],[8100,155000],[16200,310000],[24300,465000],[32400,620000],[40500,775000],[48600,930000],[81000,1550000]]
+ },
+ freefire:{
+  title:"باقات FREE FIRE",
+  symbol:"💎 Diamonds",
+  items:[[100,1700],[310,5000],[520,8500],[1060,17000],[2180,34000],[5600,85000]]
+ },
+ pes:{
+  title:"باقات eFOOTBALL PES",
+  symbol:"🪙 Coins",
+  items:[[100,2000],[300,5000],[500,8000],[1000,15000],[2000,29000],[3000,43000],[5000,70000],[10000,135000],[15000,200000]]
+ }
+};
+
+let current="pubg";
+let selectedReceipt="";
+
+function getReceiver(){
+ return JSON.parse(localStorage.getItem("shadowReceiver")||'{"number":"0799407429","name":"OmerMubark"}');
 }
+
+function showReceiver(){
+ const r=getReceiver();
+ document.getElementById("receiverNumber").textContent=r.number;
+ document.getElementById("receiverName").textContent=r.name;
+}
+
+function chooseGame(game,element){
+ current=game;
+ document.querySelectorAll(".game").forEach(x=>x.classList.remove("active"));
+ element.classList.add("active");
+ document.getElementById("gameTitle").textContent=data[game].title;
+ document.getElementById("selectedPackage").value="";
+ document.getElementById("selectedPrice").value="";
+ renderPackages();
+}
+
+function renderPackages(){
+ const area=document.getElementById("packages");
+ area.innerHTML="";
+ data[current].items.forEach(item=>{
+  const [amount,price]=item;
+  const card=document.createElement("div");
+  card.className="package";
+
+  const symbol=document.createElement("div");
+  symbol.className="currency";
+  symbol.textContent=data[current].symbol;
+
+  const number=document.createElement("div");
+  number.className="amount";
+  number.textContent=amount.toLocaleString("en-US");
+
+  const cost=document.createElement("div");
+  cost.className="price";
+  cost.textContent=price.toLocaleString("en-US")+" RWF";
+
+  const button=document.createElement("button");
+  button.className="buy";
+  button.textContent="اختيار";
+  button.onclick=()=>selectPackage(amount,price);
+
+  card.append(symbol,number,cost,button);
+  area.appendChild(card);
+ });
+}
+
+function selectPackage(amount,price){
+ document.getElementById("selectedPackage").value=amount+" "+data[current].symbol;
+ document.getElementById("selectedPrice").value=price+" RWF";
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("receipt").addEventListener("change",function(){
+ const file=this.files[0];
+ const preview=document.getElementById("receiptPreview");
+
+ if(!file){
+  preview.style.display="none";
+  selectedReceipt="";
+  return;
+ }
+
+ if(!file.type.startsWith("image/")){
+  alert("اختار ملف صورة");
+  this.value="";
+  return;
+ }
+
+ if(file.size>3*1024*1024){
+  alert("حجم الصورة أكبر من 3MB؛ اختار صورة أصغر.");
+  this.value="";
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  selectedReceipt=reader.result;
+  preview.src=selectedReceipt;
+  preview.style.display="block";
+ };
+ reader.readAsDataURL(file);
+});
+
+function submitOrder(e){
+ e.preventDefault();
+
+ const orders=JSON.parse(localStorage.getItem("shadowOrders")||"[]");
+
+ orders.unshift({
+  game:data[current].title,
+  player:document.getElementById("player").value.trim(),
+  pack:document.getElementById("selectedPackage").value,
+  price:document.getElementById("selectedPrice").value,
+  sender:document.getElementById("senderNumber").value.trim(),
+  receipt:selectedReceipt || "",
+  paymentStatus:"بانتظار المراجعة",
+  date:new Date().toLocaleString()
+ });
+
+ localStorage.setItem("shadowOrders",JSON.stringify(orders));
+
+ document.getElementById("message").textContent="تم حفظ الطلب تجريبياً في هذا المتصفح.";
+ e.target.reset();
+ selectedReceipt="";
+ document.getElementById("receiptPreview").style.display="none";
+}
+
+function showAdmin(){
+ document.getElementById("adminPanel").classList.remove("hidden");
+
+ const r=getReceiver();
+ document.getElementById("editReceiverNumber").value=r.number;
+ document.getElementById("editReceiverName").value=r.name;
+
+ renderOrders();
+ document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function saveReceiver(){
+ const number=document.getElementById("editReceiverNumber").value.trim();
+ const name=document.getElementById("editReceiverName").value.trim();
+
+ if(!number||!name){
+  alert("اكتب رقم الاستلام واسم المستلم");
+  return;
+ }
+
+ localStorage.setItem("shadowReceiver",JSON.stringify({number,name}));
+ showReceiver();
+ alert("تم حفظ بيانات الاستلام في هذا المتصفح.");
+}
+
+function renderOrders(){
+ const orders=JSON.parse(localStorage.getItem("shadowOrders")||"[]");
+ const area=document.getElementById("orders");
+ area.innerHTML="";
+
+ if(!orders.length){
+  area.textContent="لا توجد طلبات حتى الآن.";
+  return;
+ }
+
+ orders.forEach((o,index)=>{
+  const div=document.createElement("div");
+  div.className="package";
+  div.style.margin="9px 0";
+  div.style.textAlign="right";
+
+  const title=document.createElement("strong");
+  title.textContent=o.game+" — "+o.pack;
+
+  const details=document.createElement("p");
+  details.className="notice";
+  details.textContent="اللاعب: "+o.player+" | حوّل من: "+o.sender+" | السعر: "+o.price+" | "+o.date+" | حالة الدفع: "+o.paymentStatus;
+  div.append(title,details);
+
+  if(o.receipt){
+   const img=document.createElement("img");
+   img.src=o.receipt;
+   img.alt="إيصال التحويل";
+   img.style.maxWidth="100%";
+   img.style.maxHeight="180px";
+   img.style.display="block";
+   img.style.margin="8px auto";
+   div.appendChild(img);
+  }else{
+   const noReceipt=document.createElement("p");
+   noReceipt.className="notice";
+   noReceipt.textContent="لم يتم إرفاق إيصال.";
+   div.appendChild(noReceipt);
+  }
+
+  const paid=document.createElement("button");
+  paid.className="buy";
+  paid.textContent="تأكيد الدفع";
+  paid.onclick=()=>updatePayment(index,"مدفوع");
+
+  const unpaid=document.createElement("button");
+  unpaid.className="buy";
+  unpaid.style.marginTop="6px";
+  unpaid.style.background="#d5a64a";
+  unpaid.textContent="إرجاع: غير مدفوع";
+  unpaid.onclick=()=>updatePayment(index,"غير مدفوع");
+
+  div.append(paid,unpaid);
+  area.appendChild(div);
+ });
+}
+
+function updatePayment(index,status){
+ const orders=JSON.parse(localStorage.getItem("shadowOrders")||"[]");
+ orders[index].paymentStatus=status;
+ localStorage.setItem("shadowOrders",JSON.stringify(orders));
+ renderOrders();
+}
+
+function hideAdmin(){
+ document.getElementById("adminPanel").classList.add("hidden");
+}
+
+showReceiver();
+renderPackages();
 </script>
+</body>
+</html>
