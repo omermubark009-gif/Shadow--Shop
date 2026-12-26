@@ -1,148 +1,133 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shadow Shop | شادو شوب لشحن الألعاب</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #080d18; color: #f8fafc; }
-    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    .btn-primary { background: linear-gradient(135deg, #facc15, #eab308, #f59e0b); color: #090d16; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .active-card { background: rgba(6, 182, 212, 0.16); border-color: #22d3ee !important; box-shadow: 0 0 18px rgba(34, 211, 238, 0.2); }
-    .active-pkg { background: rgba(250, 204, 21, 0.14); border-color: #facc15 !important; box-shadow: 0 0 18px rgba(250, 204, 21, 0.2); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW SHOP | Your Gaming World</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b12;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:#111827;border-bottom:2px solid #00e5a0}
+.logo{font-size:30px;font-weight:bold;color:#00e5a0}
+header p{color:#aaa;margin-top:8px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#102e32,#241334)}
+.hero h1{font-size:36px;margin-bottom:15px}
+.green{color:#00e5a0}
+.container{max-width:950px;margin:auto;padding:25px 15px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#151f30;padding:25px;border-radius:15px;text-align:center;border:1px solid #29394e}
+.emoji{font-size:55px;margin-bottom:15px}
+.card h2{color:#00e5a0;margin-bottom:10px}
+.card p{color:#aaa}
+button{background:#00e5a0;color:#06120d;border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;margin-top:15px}
+button:hover{background:#00bd85}
+.panel{background:#151f30;padding:25px;border-radius:15px;margin-top:30px}
+input,select{width:100%;padding:14px;margin-top:12px;background:#091321;color:white;border:1px solid #34445a;border-radius:8px}
+footer{text-align:center;padding:30px;color:#888}
+</style>
 </head>
-<body class="min-h-screen flex flex-col p-4 sm:p-6">
-  <div class="max-w-4xl mx-auto w-full space-y-6">
+<body>
 
-    <!-- الهيدر -->
-    <header class="glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-yellow-400/15 border border-yellow-400/30 flex items-center justify-center">
-          <i class="fa-solid fa-bolt text-yellow-400 text-xl"></i>
-        </div>
-        <div>
-          <h1 class="text-xl font-black text-white">Shadow <span class="text-yellow-400">Shop</span></h1>
-          <p class="text-xs text-slate-400">شحن فوري ومضمون عبر MTN MoMo</p>
-        </div>
-      </div>
+<header>
+<div class="logo">SHADOW SHOP 🎮</div>
+<p>Your Gaming World</p>
+</header>
 
-      <div class="flex items-center gap-2">
-        <button id="tab-store" onclick="switchTab('store')" class="px-4 py-2 rounded-xl text-sm font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 cursor-pointer">
-          <i class="fa-solid fa-store ml-1"></i> المتجر
-        </button>
-        <button id="tab-admin" onclick="switchTab('admin')" class="px-4 py-2 rounded-xl text-sm font-bold glass text-slate-300 border border-white/10 cursor-pointer">
-          <i class="fa-solid fa-shield-halved ml-1"></i> لوحة التحكم
-        </button>
-      </div>
-    </header>
+<section class="hero">
+<h1>LEVEL UP YOUR <span class="green">GAME!</span></h1>
+<p>Welcome to SHADOW SHOP</p>
+<p>Gaming Store in Rwanda 🇷🇼</p>
+</section>
 
-    <!-- قسم المتجر -->
-    <main id="view-store" class="space-y-6">
-      <!-- 1. اختيار اللعبة -->
-      <section class="space-y-3">
-        <h2 class="text-base font-extrabold text-white">1. اختر اللعبة</h2>
-        <div id="games-container" class="grid grid-cols-3 gap-3"></div>
-      </section>
+<div class="container">
+<h2 style="margin-bottom:20px">CHOOSE YOUR GAME</h2>
 
-      <!-- 2. اختيار الباقة -->
-      <section class="space-y-3">
-        <h2 class="text-base font-extrabold text-white">2. اختر الباقة</h2>
-        <div id="packages-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-      </section>
+<div class="games">
 
-      <!-- 3. بيانات الشحن والدفع -->
-      <section class="glass rounded-3xl p-5 sm:p-6 space-y-5">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <h2 class="text-base font-extrabold text-white">3. إتمام الطلب والدفع</h2>
-          <span class="text-xs font-bold text-yellow-400 bg-yellow-400/10 border border-yellow-400/25 px-3 py-1 rounded-full">MTN MoMo فقط</span>
-        </div>
+<div class="card">
+<div class="emoji">🔫</div>
+<h2>PUBG MOBILE</h2>
+<p>UC Top Up</p>
+<button onclick="choose('PUBG Mobile')">SELECT GAME</button>
+</div>
 
-        <div id="selected-summary" class="bg-slate-900/70 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span class="text-slate-400">الباقة المختارة: <strong id="sum-pkg" class="text-white">اختر باقة من الأعلى</strong></span>
-          <span class="text-slate-400">السعر: <strong id="sum-price" class="text-yellow-400">0 RWF</strong></span>
-        </div>
+<div class="card">
+<div class="emoji">🔥</div>
+<h2>FREE FIRE</h2>
+<p>Diamonds Top Up</p>
+<button onclick="choose('Free Fire')">SELECT GAME</button>
+</div>
 
-        <form id="order-form" onsubmit="submitOrder(event)" class="grid sm:grid-cols-2 gap-4">
-          <div class="space-y-1.5">
-            <label for="player-id" class="text-xs font-bold text-slate-300">معرف اللاعب (Player ID)</label>
-            <input id="player-id" type="text" required placeholder="مثال: 5123456789"
-              class="w-full bg-slate-900/80 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400" />
-          </div>
+<div class="card">
+<div class="emoji">⚽</div>
+<h2>eFOOTBALL PES</h2>
+<p>Coins Top Up</p>
+<button onclick="choose('eFootball PES')">SELECT GAME</button>
+</div>
 
-          <div class="space-y-1.5">
-            <label for="momo-number" class="text-xs font-bold text-slate-300">رقم MTN MoMo للدفع</label>
-            <input id="momo-number" type="tel" required placeholder="مثال: 078XXXXXXX"
-              class="w-full bg-slate-900/80 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-400" />
-          </div>
+</div>
 
-          <div class="sm:col-span-2 pt-1">
-            <button type="submit" class="w-full btn-primary font-black py-3.5 rounded-2xl text-sm cursor-pointer transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-paper-plane"></i>
-              <span>تأكيد الطلب والدفع عبر MTN MoMo</span>
-            </button>
-          </div>
-        </form>
+<div class="panel" id="order">
+<h2>🛒 PLACE YOUR ORDER</h2>
 
-        <div id="order-alert" class="hidden rounded-2xl p-4 text-sm font-bold"></div>
-      </section>
-    </main>
+<form onsubmit="order(event)">
+<select id="game" required>
+<option value="">Choose Game</option>
+<option>PUBG Mobile</option>
+<option>Free Fire</option>
+<option>eFootball PES</option>
+</select>
 
-    <!-- قسم لوحة التحكم -->
-    <section id="view-admin" class="hidden space-y-5">
-      <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-          <div>
-            <h2 class="text-base font-extrabold text-white">سجل الطلبات (لوحة التحكم)</h2>
-            <p class="text-xs text-slate-400">يتم حفظ الطلبات محلياً في المتصفح</p>
-          </div>
-          <button onclick="clearOrders()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-500/15 text-red-400 border border-red-500/30 cursor-pointer">
-            <i class="fa-solid fa-trash ml-1"></i> مسح السجل
-          </button>
-        </div>
+<input id="player" placeholder="Player ID / UID" required>
 
-        <div id="orders-list" class="space-y-3"></div>
-      </div>
-    </section>
+<select id="package" required>
+<option value="">Choose Package</option>
+<option>Small Package</option>
+<option>Medium Package</option>
+<option>Large Package</option>
+</select>
 
-  </div>
+<button type="submit">SUBMIT ORDER</button>
+</form>
 
-  <script>
-    const games = [
-      { id: 'pubg', name: 'ببجي موبايل', icon: 'fa-crosshairs' },
-      { id: 'freefire', name: 'فري فاير', icon: 'fa-fire-flame-curved' },
-      { id: 'efootball', name: 'إي فوتبول', icon: 'fa-futbol' }
-    ];
+<p id="result" style="margin-top:15px;color:#00e5a0"></p>
+</div>
 
-    const packages = [
-      { id: 'p1', game: 'pubg', name: '60 شدة', price: '1,500 RWF' },
-      { id: 'p2', game: 'pubg', name: '325 شدة', price: '7,500 RWF' },
-      { id: 'p3', game: 'pubg', name: '660 شدة', price: '14,500 RWF' },
-      { id: 'p4', game: 'pubg', name: '1800 شدة', price: '36,000 RWF' },
-      { id: 'f1', game: 'freefire', name: '100 جوهرة', price: '1,800 RWF' },
-      { id: 'f2', game: 'freefire', name: '310 جوهرة', price: '5,200 RWF' },
-      { id: 'e1', game: 'efootball', name: '130 كوينز', price: '2,000 RWF' },
-      { id: 'e2', game: 'efootball', name: '300 كوينز', price: '4,500 RWF' }
-    ];
+<div class="panel">
+<h2>💳 PAYMENT</h2>
+<p style="margin-top:12px;color:#aaa">MTN Mobile Money Rwanda</p>
+<p style="margin-top:8px;color:#aaa">Payment details will be confirmed by the store owner.</p>
+</div>
 
-    let selectedGame = 'pubg';
-    let selectedPackage = packages[0];
+</div>
 
-    function renderGames() {
-      const el = document.getElementById('games-container');
-      el.innerHTML = games.map(g => `
-        <button type="button" onclick="selectGame('${g.id}')"
-          class="p-4 rounded-2xl border transition flex flex-col items-center gap-2 cursor-pointer ${selectedGame === g.id ? 'active-card text-white' : 'glass border-white/10 text-slate-300'}">
-          <i class="fa-solid ${g.icon} text-lg text-yellow-400"></i>
-          <span class="text-sm font-bold">${g.name}</span>
-        </button>
-      `).join('');
-    }
+<footer>
+SHADOW SHOP © 2026<br>
+Your Gaming World
+</footer>
 
-    function renderPackages() {
-      const el = document.getElementById('packages-container');
-      const list = packages.filter(p =>
+<script>
+function choose(name){
+document.getElementById('game').value=name;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+
+function order(e){
+e.preventDefault();
+let game=document.getElementById('game').value;
+let player=document.getElementById('player').value;
+let pack=document.getElementById('package').value;
+
+let orders=JSON.parse(localStorage.getItem('shadow_orders')||'[]');
+orders.push({game,player,pack,date:new Date().toLocaleString()});
+localStorage.setItem('shadow_orders',JSON.stringify(orders));
+
+document.getElementById('result').textContent=
+'Order saved on this device! Contact the store owner to confirm payment and delivery.';
+e.target.reset();
+}
+</script>
+
+</body>
+</html>
