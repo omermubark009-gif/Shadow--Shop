@@ -11,30 +11,104 @@
     body { font-family: 'Cairo', sans-serif; background-color: #080d18; color: #f8fafc; }
     .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .btn-primary { background: linear-gradient(135deg, #facc15, #eab308, #f59e0b); color: #090d16; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .active-card { background: rgba(6, 182, 212, 0.16); border-color: #22d3ee !important; box-shadow: 0 0 18px rgba(34, 211, 238, 0.2); }
+    .active-pkg { background: rgba(250, 204, 21, 0.14); border-color: #facc15 !important; box-shadow: 0 0 18px rgba(250, 204, 21, 0.2); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col p-4 sm:p-8">
+<body class="min-h-screen flex flex-col p-4 sm:p-6">
   <div class="max-w-4xl mx-auto w-full space-y-6">
-    <!-- Header -->
-    <div class="glass rounded-3xl p-6 flex items-center justify-between">
-      <div>
-        <h1 class="text-xl font-black text-white">Shadow <span class="text-yellow-400">Shop</span></h1>
-        <p class="text-xs text-slate-400">شحن فوري ومضمون عبر MTN MoMo</p>
+
+    <!-- الهيدر -->
+    <header class="glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-yellow-400/15 border border-yellow-400/30 flex items-center justify-center">
+          <i class="fa-solid fa-bolt text-yellow-400 text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-black text-white">Shadow <span class="text-yellow-400">Shop</span></h1>
+          <p class="text-xs text-slate-400">شحن فوري ومضمون عبر MTN MoMo</p>
+        </div>
       </div>
-      <span class="text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1 rounded-full">متاح للشحن</span>
-    </div>
 
-    <!-- Step 1: Games -->
-    <div class="space-y-3">
-      <h2 class="text-base font-extrabold text-white">1. اختر اللعبة</h2>
-      <div id="games-container" class="grid grid-cols-3 gap-3"></div>
-    </div>
+      <div class="flex items-center gap-2">
+        <button id="tab-store" onclick="switchTab('store')" class="px-4 py-2 rounded-xl text-sm font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 cursor-pointer">
+          <i class="fa-solid fa-store ml-1"></i> المتجر
+        </button>
+        <button id="tab-admin" onclick="switchTab('admin')" class="px-4 py-2 rounded-xl text-sm font-bold glass text-slate-300 border border-white/10 cursor-pointer">
+          <i class="fa-solid fa-shield-halved ml-1"></i> لوحة التحكم
+        </button>
+      </div>
+    </header>
 
-    <!-- Step 2: Packages -->
-    <div class="space-y-3">
-      <h2 class="text-base font-extrabold text-white">2. اختر الباقة</h2>
-      <div id="packages-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-    </div>
+    <!-- قسم المتجر -->
+    <main id="view-store" class="space-y-6">
+      <!-- 1. اختيار اللعبة -->
+      <section class="space-y-3">
+        <h2 class="text-base font-extrabold text-white">1. اختر اللعبة</h2>
+        <div id="games-container" class="grid grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- 2. اختيار الباقة -->
+      <section class="space-y-3">
+        <h2 class="text-base font-extrabold text-white">2. اختر الباقة</h2>
+        <div id="packages-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </section>
+
+      <!-- 3. بيانات الشحن والدفع -->
+      <section class="glass rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h2 class="text-base font-extrabold text-white">3. إتمام الطلب والدفع</h2>
+          <span class="text-xs font-bold text-yellow-400 bg-yellow-400/10 border border-yellow-400/25 px-3 py-1 rounded-full">MTN MoMo فقط</span>
+        </div>
+
+        <div id="selected-summary" class="bg-slate-900/70 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span class="text-slate-400">الباقة المختارة: <strong id="sum-pkg" class="text-white">اختر باقة من الأعلى</strong></span>
+          <span class="text-slate-400">السعر: <strong id="sum-price" class="text-yellow-400">0 RWF</strong></span>
+        </div>
+
+        <form id="order-form" onsubmit="submitOrder(event)" class="grid sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="player-id" class="text-xs font-bold text-slate-300">معرف اللاعب (Player ID)</label>
+            <input id="player-id" type="text" required placeholder="مثال: 5123456789"
+              class="w-full bg-slate-900/80 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="momo-number" class="text-xs font-bold text-slate-300">رقم MTN MoMo للدفع</label>
+            <input id="momo-number" type="tel" required placeholder="مثال: 078XXXXXXX"
+              class="w-full bg-slate-900/80 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-400" />
+          </div>
+
+          <div class="sm:col-span-2 pt-1">
+            <button type="submit" class="w-full btn-primary font-black py-3.5 rounded-2xl text-sm cursor-pointer transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>تأكيد الطلب والدفع عبر MTN MoMo</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="order-alert" class="hidden rounded-2xl p-4 text-sm font-bold"></div>
+      </section>
+    </main>
+
+    <!-- قسم لوحة التحكم -->
+    <section id="view-admin" class="hidden space-y-5">
+      <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-white">سجل الطلبات (لوحة التحكم)</h2>
+            <p class="text-xs text-slate-400">يتم حفظ الطلبات محلياً في المتصفح</p>
+          </div>
+          <button onclick="clearOrders()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-500/15 text-red-400 border border-red-500/30 cursor-pointer">
+            <i class="fa-solid fa-trash ml-1"></i> مسح السجل
+          </button>
+        </div>
+
+        <div id="orders-list" class="space-y-3"></div>
+      </div>
+    </section>
+
   </div>
 
   <script>
@@ -51,16 +125,18 @@
       { id: 'p4', game: 'pubg', name: '1800 شدة', price: '36,000 RWF' },
       { id: 'f1', game: 'freefire', name: '100 جوهرة', price: '1,800 RWF' },
       { id: 'f2', game: 'freefire', name: '310 جوهرة', price: '5,200 RWF' },
-      { id: 'e1', game: 'efootball', name: '130 كوينز', price: '2,000 RWF' }
+      { id: 'e1', game: 'efootball', name: '130 كوينز', price: '2,000 RWF' },
+      { id: 'e2', game: 'efootball', name: '300 كوينز', price: '4,500 RWF' }
     ];
 
     let selectedGame = 'pubg';
+    let selectedPackage = packages[0];
 
     function renderGames() {
       const el = document.getElementById('games-container');
       el.innerHTML = games.map(g => `
-        <button onclick="selectGame('${g.id}')"
-          class="p-4 rounded-2xl border transition flex flex-col items-center gap-2 cursor-pointer ${selectedGame === g.id ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'glass border-white/10 text-slate-300'}">
+        <button type="button" onclick="selectGame('${g.id}')"
+          class="p-4 rounded-2xl border transition flex flex-col items-center gap-2 cursor-pointer ${selectedGame === g.id ? 'active-card text-white' : 'glass border-white/10 text-slate-300'}">
           <i class="fa-solid ${g.icon} text-lg text-yellow-400"></i>
           <span class="text-sm font-bold">${g.name}</span>
         </button>
@@ -69,25 +145,4 @@
 
     function renderPackages() {
       const el = document.getElementById('packages-container');
-      const list = packages.filter(p => p.game === selectedGame);
-      el.innerHTML = list.map(p => `
-        <div class="glass rounded-2xl p-4 flex flex-col justify-between gap-3 border border-white/10">
-          <span class="font-black text-white text-base">${p.name}</span>
-          <span class="font-bold text-yellow-400 text-sm">${p.price}</span>
-        </div>
-      `).join('');
-    }
-
-    function selectGame(id) {
-      selectedGame = id;
-      renderGames();
-      renderPackages();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderGames();
-      renderPackages();
-    });
-  </script>
-</body>
-</html>
+      const list = packages.filter(p =>
